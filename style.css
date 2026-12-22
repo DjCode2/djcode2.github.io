@@ -1,12 +1,14 @@
 @import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
 
 :root {
-  --bg: #e4dfd4;
-  --panel: #f7f6f2;
-  --border: #6f6f6f;
-  --text: #2a2a2a;  /*couleur du texte global*/
-  --muted: #777;
-  --accent: #444;
+  color-scheme: dark;
+  --bg: #000;             /* noir pur */
+  --panel: #0e0e10;       /* cartes */
+  --panel-hover: #1a1a1d; /* carte survolée */
+  --border: #3a3a3d;
+  --text: #ececec;
+  --muted: #8e8e93;
+  --accent: #ff4655;      /* rouge */
 }
 
 body {
@@ -18,13 +20,13 @@ body {
 
 .container {
   display: flex;
-  height: 100vh;
+  min-height: 100vh;
 }
 
 /* Menu vertical */
 .sidebar {
   width: 180px;
-  background: var(--panel);
+  background: var(--bg);
   border-right: 2px solid var(--border);
   padding: 24px 16px;
   box-sizing: border-box;
@@ -43,19 +45,28 @@ body {
 
 .sidebar li {
   margin-bottom: 14px;
-  opacity: 0.6;
-  cursor: pointer;
-}
-
-.sidebar li.active {
-  opacity: 1;
-  text-decoration: underline;
 }
 
 .sidebar li a {
   font-size: 20px; 
-  color: var(--text); /* facultatif : couleur du texte */
+  color: var(--muted);
   text-decoration: none; /* enlever le soulignement par défaut */
+}
+
+.sidebar li a:hover {
+  color: var(--text);
+}
+
+.sidebar li.active a {
+  background: var(--accent);
+  color: #000;
+  padding: 2px 8px;
+  margin-left: -8px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 /*contenu article*/
@@ -63,20 +74,18 @@ body {
   display: block;
   width: 100%;
   background: var(--panel);
-  border: 2px solid var(--border);
+  border-left: 6px solid var(--accent);
   padding: 20px;
   margin-bottom: 16px;
   box-sizing: border-box;
   text-decoration: none;
   color: inherit;
 
-  /* optionnel : effet hover */
-  transition: background 0.2s, border-color 0.2s;
+  transition: background 0.2s;
 }
 
 .article-card:hover {
-  background: var(--panel-hover, #e4dfd4b0);
-  border-color: var(--accent, #ff4d4d);
+  background: var(--panel-hover);
 }
 
 .article-title {
@@ -92,23 +101,45 @@ body {
 }
 
 .link {
-  color: inherit;          /* garde la couleur du texte */
-  text-decoration: none;   /* enlève le soulignage */
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .link:hover {
-  text-decoration: none;   /* évite le soulignage au hover */
-  color: inherit;          /* évite le bleu au hover */
+  color: var(--text);
 }
 
+/* Schéma : traits et textes clairs sur fond sombre */
+.schema-kerberos svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.schema-kerberos svg path {
+  stroke: var(--text);
+}
 
 .schema-kerberos svg text {
     font-family: 'VT323', monospace !important;
+    fill: var(--text);
+}
+
+/* Noms des messages (AS-REQ, TGS-REQ...) en rouge */
+.schema-kerberos svg text[text-anchor="start"] {
+  fill: var(--accent);
+}
+
+/* ... sauf "Key Distribution Center" et la légende */
+.schema-kerberos svg > g:nth-of-type(4) text,
+.schema-kerberos svg > g:last-of-type text {
+  fill: var(--text);
 }
 
 /* Contenu principal */
 .content {
   flex: 1;
+  min-width: 0;
   padding: 32px;
   box-sizing: border-box;
 }
@@ -118,6 +149,28 @@ body {
   justify-content: space-between;
   align-items: baseline;
   margin-bottom: 22px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--accent);
+}
+
+/* Curseur de terminal après le titre */
+.content header h1::after {
+  content: '';
+  display: inline-block;
+  width: 14px;
+  height: 26px;
+  margin-left: 8px;
+  vertical-align: -3px;
+  background: var(--accent);
+  animation: blink 1.2s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content header h1::after { animation: none; }
 }
 
 .content h1 {
@@ -133,4 +186,21 @@ body {
 .content p {
   font-size: 22px;
   line-height: 1.4;
+}
+
+/* Mobile (nécessite la balise viewport dans le <head>) */
+@media (max-width: 640px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    border-right: 0;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .content {
+    padding: 16px;
+  }
 }
