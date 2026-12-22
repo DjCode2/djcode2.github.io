@@ -7,7 +7,7 @@
   --panel-hover: #1a1a1d; /* carte survolée */
   --border: #3a3a3d;
   --text: #ececec;
-  --muted: #8e8e93;
+  --muted: #a6a6ab;
   --accent: #ff4655;      /* rouge */
 }
 
@@ -23,9 +23,14 @@ body {
   min-height: 100vh;
 }
 
+/* VT323 n'existe pas en gras : on évite le faux gras baveux des titres */
+h1, h2, h3, h1 strong {
+  font-weight: normal;
+}
+
 /* Menu vertical */
 .sidebar {
-  width: 180px;
+  width: 210px;
   background: var(--bg);
   border-right: 2px solid var(--border);
   padding: 24px 16px;
@@ -33,7 +38,7 @@ body {
 }
 
 .sidebar h2 {
-  font-size: 36px;
+  font-size: 42px;
   margin-top: 0;
   margin-bottom: 20px;
 }
@@ -48,7 +53,7 @@ body {
 }
 
 .sidebar li a {
-  font-size: 20px; 
+  font-size: 26px; 
   color: var(--muted);
   text-decoration: none; /* enlever le soulignement par défaut */
 }
@@ -90,14 +95,14 @@ a:focus-visible {
 
 .article-title {
   margin: 0 0 8px 0;
-  font-size: 2rem;
-  font-weight: bold;
+  font-size: 36px;
+  font-weight: normal;
 }
 
 .article-desc {
   margin: 0;
-  opacity: 0.8;
-  font-size: 1.2rem;
+  opacity: 0.9;
+  font-size: 26px;
 }
 
 .link {
@@ -158,7 +163,7 @@ a:focus-visible {
   content: '';
   display: inline-block;
   width: 14px;
-  height: 26px;
+  height: 30px;
   margin-left: 8px;
   vertical-align: -3px;
   background: var(--accent);
@@ -174,18 +179,21 @@ a:focus-visible {
 }
 
 .content h1 {
-  font-size: 36px;
+  font-size: 44px;
   margin: 0;
 }
 
 .subtitle {
-  font-size: 20px;
+  font-size: 24px;
+  white-space: nowrap;
   color: var(--muted);
 }
 
 .content p {
-  font-size: 22px;
-  line-height: 1.4;
+  font-size: 27px;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  max-width: 75ch;
 }
 
 /* Mobile (nécessite la balise viewport dans le <head>) */
@@ -202,5 +210,13 @@ a:focus-visible {
 
   .content {
     padding: 16px;
+  }
+
+  .content h1 {
+    font-size: 36px;
+  }
+
+  .content p {
+    font-size: 24px;
   }
 }
